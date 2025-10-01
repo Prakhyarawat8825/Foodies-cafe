@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <nav>
+     <style>
+  
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #d4a998;
+    }
+
+    .rotate {
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      overflow: hidden;
+      animation: spin 10s linear infinite;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .rotate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+   <style>
+    :root{
+      --bg:#F8B259; --accent:#C75D2C ; --card: #F3E9DC;
+      --radius:16px;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#fbfbff 0%,var(--bg) 100%);color:#111}
+  header{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:transparent;position:relative;}
+  .brand{display:flex;gap:12px;align-items:center;position:absolute;top:8px;left:16px;padding:6px 10px;}
+  .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff9a9a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    nav{display:flex;gap:10px;margin-left:auto;}
+    .btn{background:transparent;border:1px solid transparent;padding:8px 14px;border-radius:12px;font-weight:600;cursor:pointer}
+    .btn.primary{background:var(--accent);color:white;border-color:transparent}
+    .btn.ghost{background:transparent;color:var(--muted)}
+
+    main{padding:28px 24px}
+    .hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+    .hero .text{max-width:620px}
+    h1{margin:0;font-size:28px}
+    p.lead{color:var(--muted);margin-top:8px}
+
+    /* "Pages" - simple single-file navigation */
+    .page{display:none;margin-top:22px}
+    .page.active{display:block}
+
+    /* Menu grid */
+    .grid {
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 6px 20px rgba(16,24,40,0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: transform .18s ease, box-shadow .18s ease;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      max-width: 300px;
+      justify-self: center;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 34px rgba(16,24,40,0.08);
+    }
+    .card img {
+      width: 170px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-top: 10px;
+      margin-bottom: 10px;
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: block;
+    }
+    .card h3{margin:6px 0 0;font-size:18px}
+    .card p{margin:0;color:var(--muted);font-size:14px}
+    .price{font-weight:700;color:#111}
+
+    /* modal */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.5);padding:20px;display:none}
+    .modal.open{display:flex}
+    .modal .panel{background:rgb(235, 134, 62);border-radius:12px;padding:10px;max-width:700px;width:100%}
+    .close{background:transparent;border:none;font-size:18px;cursor:pointer}
+
+    footer{padding:10px 20px;color:var(--muted);font-size:13px}
+
+    /* responsive tweaks */
+    @media (max-width:450px){h1{font-size:22px}.card img{height:140px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">F</div>
+      <div>
+        <div style="font-weight:700">Foodie's</div>
+        <div style="font-size:25px;color:var(--muted)">Fresh & tasty</div>
+      </div>
+    </div>
+    <nav>
+      <button class="btn ghost" id="homeBtn">Home</button>
+      <button class="btn primary" id="menuBtn">Menu</button>
+      <button class="btn primary" id="signInBtn" style="margin-left:18px;">Sign In</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Home page -->
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div class="text">
+          <h1>Welcome to Foodie's</h1>
+          <p class="lead">Click <strong>Menu</strong> to view our delicious items — pizza, pasta, dosa, burger, maggie and desserts. Tap any item to view details.</p>
+        </div>
+        <!-- Delicious food image removed as requested -->
+      </div>
+    </section>
+
+    <br><br>
+    <!-- Menu page -->
+    <section id="menuPage" class="page">
+      <h2 style="margin:0 0 12px 0">Our Menu</h2>
+      <div class="grid">
+        <!-- Card: Pizza -->
+        <article class="card" data-name="Pizza" data-desc="Thin crust with fresh mozzarella, tangy tomato sauce and basil." data-price="₹199">
+          <img src="pizza.png" alt="">
+          <h3>Pizza</h3>
+          <p class="price">₹199</p>
+        </article>
+
+        <!-- Pasta -->
+        <article class="card" data-name="Pasta" data-desc="Creamy Alfredo or rich tomato penne — choose your style." data-price="₹149">
+          <img src="Pasta.png" alt="">
+          <h3>Pasta</h3>
+          <p class="price">₹149</p>
+        </article>
+
+        <!-- Donut -->
+        <article class="card" data-name="Donut" data-desc="Assorted desserts: chocolate lava, ice cream scoops, and gulab jamun." data-price="₹89">
+          <img src="donut.png" alt="">
+          <h3>Donut</h3>
+          <p class="price">₹89</p>
+        </article>
+
+        <!-- Dosa -->
+        <article class="card" data-name="Dosa" data-desc="Crispy masala dosa served with sambar and coconut chutney." data-price="₹99">
+          <img src="dosa.png" alt="">
+          <h3>Dosa</h3>
+          <p class="price">₹99</p>
+        </article>
+
+        <!-- Burger -->
+        <article class="card" data-name="Burger" data-desc="Juicy veg/non-veg burger with fresh veggies and special sauce." data-price="₹129">
+          <img src="burgger.png" alt="">
+          <h3>Burger</h3>
+          <p class="price">₹129</p>
+        </article>
+
+        <!-- Maggie -->
+        <article class="card" data-name="Maggie" data-desc="Classic 2-minute maggie with veggies and optional egg." data-price="₹59">
+          <img src="maggie.png" alt="">
+          <h3>Maggie</h3>
+          <p class="price">₹59</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal for item details -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong id="m-title">Item name</strong>
+        <button class="close" id="m-close" aria-label="Close">✕</button>
+      </div>
+      <div style="display:flex;gap:2px;align-items:flex-start;flex-wrap:wrap">
+        <img id="m-img" src="https://via.placeholder.com/260x180" alt="" style="width:260px;border-radius:10px;object-fit:cover">
+        <div>
+          <p id="m-desc" style="margin-top:20px;color:var(--muted)"></p>
+          <p style="margin:20px 0"><strong id="m-price"></strong></p>
+          <button class="btn primary" style="padding:10px 16px">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script>
+    // Simple client-side 'navigation' between sections
+    const homeBtn = document.getElementById('homeBtn');
+    const menuBtn = document.getElementById('menuBtn');
+    const homePage = document.getElementById('homePage');
+    const menuPage = document.getElementById('menuPage');
+
+    function showPage(page){
+      [homePage,menuPage].forEach(p=>p.classList.remove('active'));
+      page.classList.add('active');
+    }
+    homeBtn.addEventListener('click',()=>showPage(homePage));
+    menuBtn.addEventListener('click',()=>showPage(menuPage));
+
+    // Item modal
+    const modal = document.getElementById('modal');
+    const mTitle = document.getElementById('m-title');
+    const mImg = document.getElementById('m-img');
+    const mDesc = document.getElementById('m-desc');
+    const mPrice = document.getElementById('m-price');
+    const mClose = document.getElementById('m-close');
+
+    document.querySelectorAll('.card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        const name = card.dataset.name;
+        const desc = card.dataset.desc;
+        const price = card.dataset.price;
+        const img = card.querySelector('img').src;
+        mTitle.textContent = name;
+        mImg.src = img;
+        mImg.alt = name + ' image';
+        mDesc.textContent = desc;
+        mPrice.textContent = price;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      })
+    })
+
+    mClose.addEventListener('click', ()=>{
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden','true');
+    })
+
+    // close modal on background click
+    modal.addEventListener('click', (e)=>{ if(e.target===modal){ mClose.click(); } })
+
+    // keyboard support
+    document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') mClose.click(); })
+  </script>
+
+  <div class="rotate">
+    <img src="Pasta.png" alt="">
+  </div>
+
+  
+
+</body>
+</html>
